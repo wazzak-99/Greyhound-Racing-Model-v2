@@ -9,26 +9,46 @@ from io import StringIO
 
 HEADERS = {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'}
 
-def _get_meeting_id(race_id: int, race_number: int, warn: bool = False) -> int:
+def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int:
     """
-    Gets the meeting ID for Isolynx, given the `race_id` and `race_number`.
+    Gets the race ID for Isolynx, given the `meeting_id` and `race_number`.
 
     Returns an integer.
     """
-    url = f'https://watchdog.grv.org.au/api/public/form/meeting/{race_id}'
+    url = f'https://watchdog.grv.org.au/api/public/form/meeting/{meeting_id}'
     try:
         data = requests.get(url, headers=HEADERS).json()
         if len(data['races']) == 0 and warn:
-            print(f"WARNING: data requested at .../meeting/{race_id} is empty!")
+            print(f"WARNING: data requested at .../meeting/{meeting_id} is empty!")
 
         for race in data['races']:
             if(race['raceNumber'] == race_number):
                 return race['id']
     except:
         if warn:
-            print(f"WARNING: failed to fetch data at .../meeting/{race_id}!")
+            print(f"WARNING: failed to fetch data at .../meeting/{meeting_id}!")
 
+def get_race_ids(meeting_id: int, warn: bool = False) -> list[int]:
+    """
+    Gets all race IDs for a given meeting.
 
+    Returns a list of all these race ids.
+
+    """
+    url = f'https://watchdog.grv.org.au/api/public/form/meeting/{meeting_id}'
+    race_ids = []
+    try:
+        data = requests.get(url, headers=HEADERS).json()
+        if len(data['races']) == 0 and warn:
+            print(f"WARNING: data requested at .../meeting/{meeting_id} is empty!")
+
+        for race in data['races']:
+            if race["id"]: race_ids.append(race["id"])
+    except:
+        if warn:
+            print(f"WARNING: failed to fetch data at .../meeting/{meeting_id}!")
+    
+    return race_ids
 
 def fetch_wd_api(date: datetime.date) -> dict:
     """
@@ -42,23 +62,22 @@ def fetch_wd_api(date: datetime.date) -> dict:
 
     return dict(data)
 
-def fetch_wd_isolynx(race_id: int, race_number: int, warn: bool = False) -> dict:
+def fetch_wd_isolynx(meeting_id: int, race_number: int, warn: bool = False) -> dict:
     """
     Fetches Isolynx splits data from the Watchdog public API.
 
     Returns a dictionary.
     """
-    meeting_id = _get_meeting_id(race_id, race_number)
-    url = f'https://watchdog.grv.org.au/api/public/isolynx/{meeting_id}/splits'
+    race_id = _get_race_id(meeting_id, race_number)
+    url = f'https://watchdog.grv.org.au/api/public/isolynx/{race_id}/splits'
     try:
         data = requests.get(url, headers=HEADERS).json()
         if len(data['splits']) == 0 and warn:
-            print(f"WARNING: data requested at .../isolynx/{meeting_id}/splits is empty!")
+            print(f"WARNING: data requested at .../isolynx/{race_id}/splits is empty!")
 
         return dict(data)
     except:
         if warn:
-            print(f"WARNING: failed to fetch data at .../isolynx/{meeting_id}/splits!")
+            print(f"WARNING: failed to fetch data at .../isolynx/{race_id}/splits!")
 
 
-    
