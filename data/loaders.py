@@ -22,7 +22,7 @@ SUMMARY_DTYPES: dict[str, str] = {
     "MARKET_ID": "int64",
     "STATE_CODE": "category",
     "TRACK": "category",
-    "RACE_NO": "int16",
+    "RACE_NO": "Int16",
     "MARKET_NAME": "string",
     "SELECTION_ID": "int64",
     "SELECTION_NAME": "string",
@@ -62,19 +62,20 @@ def load_summary(
     ----------
     path : str | Path
         Path to the CSV file.
-    drop_removed : bool
-        Drop rows with RESULT == 'REMOVED' (non-runners). Default True.
-    drop_inf_bsp : bool
-        Drop rows where BSP is infinite (no BSP established). Default True.
+    drop_removed : bool (default = `True`)
+        Drop rows with RESULT == 'REMOVED' (non-runners). 
+    drop_inf_bsp : bool (default = `True`)
+        Drop rows where BSP is infinite (no BSP established). 
  
     Returns
     -------
     pd.DataFrame
-        Cleaned runner-level dataframe with:
-          - EVENT_DATE parsed to datetime
-          - RESULT recoded as a boolean IS_WINNER column
-          - TRAP column extracted from SELECTION_NAME (trap number)
-          - Overround column per market
+        Added columns:
+            - `IS_WINNER`
+            - `TRAP`
+            - `IMPLIED_BSP_PROB`
+            - `MARKET_BSP_OVERROUND`
+            - `FAIR_BSP_PROB`
     """
     df = pd.read_csv(
         path,
@@ -111,6 +112,62 @@ def load_summary(
  
     # Fair (overround-stripped) BSP probability
     df["FAIR_BSP_PROB"] = df["IMPLIED_BSP_PROB"] / df["MARKET_BSP_OVERROUND"]
+ 
+    return df.reset_index(drop=True)
+
+def load_summary_h2h(
+    path: str | Path,
+    drop_removed: bool = True,
+    drop_single_runner_market: bool = True,
+) -> pd.DataFrame:
+    """
+    Load a single market summary CSV into a clean DataFrame. Specialised for H2H (AvB) files.
+ 
+    Parameters
+    ----------
+    path : str | Path
+        Path to the CSV file.
+    drop_removed : bool (default = `True`)
+        Drop rows with RESULT == 'REMOVED' (non-runners).
+    drop_single_runner_market : bool (default = `True`)
+        Drop rows of markets that only recorded one runner. Market was voided.
+ 
+    Returns
+    -------
+    pd.DataFrame
+        Added columns:
+            - `IS_WINNER`
+            - `TRAP`
+    """
+    df = pd.read_csv(
+        path,
+        dtype=SUMMARY_DTYPES,
+        parse_dates=["EVENT_DATE"]
+    )
+    
+    if drop_removed:
+        df = df[df["RESULT"] != "REMOVED"].copy()
+        df = df.dropna(subset=['SELECTION_NAME'])
+
+    if drop_single_runner_market:
+        col = df['MARKET_ID']
+        mask = (col == col.shift(-1)) | (col == col.shift(1)) # is this row paired?
+        df = df[mask]
+
+    # Remove in-play columns
+    df.drop(['INPLAY_MAX_PRICE_TAKEN',
+             'INPLAY_MIN_PRICE_TAKEN',
+             'LAST_PRICE_TAKEN',
+             'INPLAY_WEIGHTED_AVERAGE_PRICE_TAKEN',
+             'INPLAY_VOLUME'], axis='columns', inplace=True)
+
+    # Convenience columns
+    df["IS_WINNER"] = df["RESULT"] == "WINNER"
+    df["TRAP"] = (
+        df["SELECTION_NAME"]
+        .str.extract(r"^(\d+)\.")
+        .astype("Int8")
+    )
  
     return df.reset_index(drop=True)
 
@@ -166,8 +223,36 @@ def to_market_level(df: pd.DataFrame) -> pd.DataFrame:
     )
     return market
 
+def to_market_level_h2h(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Collapses runner-level summary into market-level summary (one row per market).
+    Specialised for H2H (AvB) files.
+    
+    Returns market-level aggregated data with winner stats attached.
+    Useful for market-level EDA, not for backtesting.
+    """  
+    winner = df[df["IS_WINNER"]].set_index("MARKET_ID")[
+        ["SELECTION_ID", "SELECTION_NAME", "TRAP"]
+    ].add_prefix("WINNER_")
+ 
+    market = (
+        df.groupby("MARKET_ID")
+        .agg(
+            EVENT_DATE=("EVENT_DATE", "first"),
+            STATE_CODE=("STATE_CODE", "first"),
+            TRACK=("TRACK", "first"),
+            RACE_NO=("RACE_NO", "first"),
+            MARKET_NAME=("MARKET_NAME", "first"),
+            N_RUNNERS=("SELECTION_ID", "count"),
+            TOTAL_PREPLAY_VOLUME=("PREPLAY_VOLUME", "sum"),
+        )
+        .join(winner)
+        .reset_index()
+    )
+    return market
+
 # ---------------------------------------------------------------------------
-# Quick stats helper
+# Other Helper Functions
 # ---------------------------------------------------------------------------
  
  
