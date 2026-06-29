@@ -76,7 +76,7 @@ def fetch_wd_api(date: datetime.date) -> dict:
 
     return dict(data)
 
-def fetch_wd_isolynx(race_id: int, race_number: int, warn: bool = False) -> dict | None:
+def fetch_wd_isolynx(meeting_id: int, race_number: int, warn: bool = False) -> dict | None:
     """
     Fetches Isolynx splits data from the Watchdog public API.
 
