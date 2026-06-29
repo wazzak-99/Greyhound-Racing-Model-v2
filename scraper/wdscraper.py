@@ -7,6 +7,21 @@ import requests
 import cloudscraper
 from io import StringIO
 
+class race_t:
+    def __init__(self, id: int, location: str, date: str, dist: int, rain: int = 0, temp: int = 0, hum: int = 0, times=None):
+        self.id = id
+        self.location = location
+        self.date = date
+        self.dist = dist
+        self.rain = rain
+        self.temp = temp
+        self.hum = hum
+        self.times = [] if times is None else times
+    
+    def __repr__(self):
+        return f'({self.id}, {self.location}, {self.date})'
+
+
 HEADERS = {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'}
 
 def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int | None:
@@ -28,7 +43,7 @@ def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int |
         if warn:
             print(f"WARNING: failed to fetch data at .../meeting/{meeting_id}!")
 
-def get_race_ids(meeting_id: int, warn: bool = False) -> list[int]:
+def _get_race_ids(meeting_id: int, warn: bool = False) -> list[int]:
     """
     Gets all race IDs for Isolynx, given the `meeting_id`.
 
@@ -61,7 +76,7 @@ def fetch_wd_api(date: datetime.date) -> dict:
 
     return dict(data)
 
-def fetch_wd_isolynx(meeting_id: int, race_number: int, warn: bool = False) -> dict | None:
+def fetch_wd_isolynx(race_id: int, race_number: int, warn: bool = False) -> dict | None:
     """
     Fetches Isolynx splits data from the Watchdog public API.
 
