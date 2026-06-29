@@ -7,6 +7,21 @@ import requests
 import cloudscraper
 from io import StringIO
 
+class race_t:
+    def __init__(self, id: int, location: str, date: str, dist: int, rain: int = 0, temp: int = 0, hum: int = 0, times=None):
+        self.id = id
+        self.location = location
+        self.date = date
+        self.dist = dist
+        self.rain = rain
+        self.temp = temp
+        self.hum = hum
+        self.times = [] if times is None else times
+    
+    def __repr__(self):
+        return f'({self.id}, {self.location}, {self.date})'
+
+
 HEADERS = {'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'}
 
 def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int:
@@ -28,27 +43,32 @@ def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int:
         if warn:
             print(f"WARNING: failed to fetch data at .../meeting/{meeting_id}!")
 
-def get_race_ids(meeting_id: int, warn: bool = False) -> list[int]:
+def get_races(meeting_id: int, warn: bool = False):
     """
-    Gets all race IDs for a given meeting.
+    Gets all races for a given meeting.
 
-    Returns a list of all these race ids.
+    Returns a list of all these races (race IDs, date-time, and location).
 
     """
     url = f'https://watchdog.grv.org.au/api/public/form/meeting/{meeting_id}'
-    race_ids = []
+    races = []
     try:
         data = requests.get(url, headers=HEADERS).json()
         if len(data['races']) == 0 and warn:
             print(f"WARNING: data requested at .../meeting/{meeting_id} is empty!")
 
         for race in data['races']:
-            if race["id"]: race_ids.append(race["id"])
+            if race["id"]:
+                start_time = race["startTime"]
+                start_time = start_time[:10] + " " + start_time[11:]
+                race_object = race_t(race['id'], data["meetings"][0]["trackName"], start_time, race["distance"])
+                races.append(race_object)
+
     except:
         if warn:
             print(f"WARNING: failed to fetch data at .../meeting/{meeting_id}!")
     
-    return race_ids
+    return races
 
 def fetch_wd_api(date: datetime.date) -> dict:
     """

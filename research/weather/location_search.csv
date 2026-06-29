@@ -1,14 +1,14 @@
-TRACK,TAG
-Ballarat,australia/ballarat
-Bendigo,australia/bendigo
-Geelong,australia/geelong
-Healesville,@2163701
-Horsham,australia/horsham
-Meadows (MEP),@2173964
-Sale,@2150615
-Sandown (SAP),@2150466
-Sandown Park,@2150466
-Shepparton,australia/shepparton
-The Meadows,@2173964
-Warragul,australia/warragul
-Warrnambool,australia/warrnambool
+TRACK,LAT,LONG
+Ballarat,-37.5662,143.8496
+Bendigo,-36.7582,144.2802
+Geelong,-38.1471,144.3607
+Healesville,-37.654,145.5172
+Horsham,-36.7113,142.1998
+Meadows (MEP),-37.6801,144.9188
+Sale,-38.111,147.068
+Sandown (SAP),-37.95,145.1667
+Sandown Park,-37.95,145.1667
+Shepparton,-36.3805,145.3987
+The Meadows,-37.6801,144.9188
+Warragul,-38.1591,145.9312
+Warrnambool,-38.3818,142.488
