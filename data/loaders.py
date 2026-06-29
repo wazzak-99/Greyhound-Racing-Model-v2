@@ -55,28 +55,22 @@ def load_summary(
     drop_removed: bool = True,
     drop_inf_bsp: bool = True,
 ) -> pd.DataFrame:
-    """
-    Load a single market-summary CSV into a clean DataFrame.
- 
-    Parameters
-    ----------
-    path : str | Path
-        Path to the CSV file.
-    drop_removed : bool (default = `True`)
-        Drop rows with RESULT == 'REMOVED' (non-runners). 
-    drop_inf_bsp : bool (default = `True`)
-        Drop rows where BSP is infinite (no BSP established). 
- 
-    Returns
-    -------
-    pd.DataFrame
+    """Load a single market-summary CSV into a clean DataFrame.
+
+    Args:
+        path (str | Path): Path to the CSV file.
+        drop_removed (bool, optional): Drop rows with `RESULT == 'REMOVED'` (non-runners). Defaults to True.
+        drop_inf_bsp (bool, optional): Drop rows where BSP is infinite (no BSP established). Defaults to True.
+
+    Returns:
+        pd.DataFrame: \
         Added columns:
             - `IS_WINNER`
             - `TRAP`
             - `IMPLIED_BSP_PROB`
             - `MARKET_BSP_OVERROUND`
             - `FAIR_BSP_PROB`
-    """
+    """    
     df = pd.read_csv(
         path,
         dtype=SUMMARY_DTYPES,
@@ -120,25 +114,21 @@ def load_summary_h2h(
     drop_removed: bool = True,
     drop_single_runner_market: bool = True,
 ) -> pd.DataFrame:
-    """
-    Load a single market summary CSV into a clean DataFrame. Specialised for H2H (AvB) files.
- 
-    Parameters
-    ----------
-    path : str | Path
-        Path to the CSV file.
-    drop_removed : bool (default = `True`)
-        Drop rows with RESULT == 'REMOVED' (non-runners).
-    drop_single_runner_market : bool (default = `True`)
-        Drop rows of markets that only recorded one runner. Market was voided.
- 
-    Returns
-    -------
-    pd.DataFrame
+    """Load a single market summary CSV into a clean DataFrame. Specialised for H2H (AvB) files. 
+
+    Args:
+        path (str | Path): Path to the CSV file.
+        drop_removed (bool, optional): Drop rows with `RESULT == 'REMOVED'` (non-runners). \
+            Defaults to True.
+        drop_single_runner_market (bool, optional): Drop rows of markets that only \
+            recorded one runner (voided market). Defaults to True.
+
+    Returns:
+        pd.DataFrame: \
         Added columns:
             - `IS_WINNER`
             - `TRAP`
-    """
+    """    
     df = pd.read_csv(
         path,
         dtype=SUMMARY_DTYPES,
@@ -176,13 +166,14 @@ def load_summary_glob(
     drop_removed: bool = True,
     drop_inf_bsp: bool = True
 ) -> pd.DataFrame:
-    """
-    Load and concatenate all CSVs matching a glob pattern.
+    """Load and concatenate all CSVs matching a glob pattern.
 
-    Example
-    -------
-    >>> df = load_summary_glob("data/raw/market_summary/*.csv")
-    """
+    Examples:
+        >>> df = load_summary_glob("data/raw/market_summary/*.csv)
+
+    Raises:
+        FileNotFoundError: No files matched the glob pattern.
+    """    
     files = sorted(glob.glob(pattern))
     if not files:
         raise FileNotFoundError(f"No files matched: {pattern}")
@@ -195,12 +186,16 @@ def load_summary_glob(
 # ---------------------------------------------------------------------------
 
 def to_market_level(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Collapses runner-level summary into market-level summary (one row per market).
-    
-    Returns market-level aggregated data with winner stats attached.
+    """Collapses runner-level summary into market-level summary (one row per market). \
     Useful for market-level EDA, not for backtesting.
-    """
+
+    Args:
+        df (pd.DataFrame): Runner-level market-summary files \
+            loaded from `load_summary()`
+
+    Returns:
+        pd.DataFrame: Market-level aggregated data with winner stats attached
+    """    
     winner = df[df["IS_WINNER"]].set_index("MARKET_ID")[
         ["SELECTION_ID", "SELECTION_NAME", "TRAP", "BSP", "FAIR_BSP_PROB"]
     ].add_prefix("WINNER_")
@@ -224,13 +219,16 @@ def to_market_level(df: pd.DataFrame) -> pd.DataFrame:
     return market
 
 def to_market_level_h2h(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Collapses runner-level summary into market-level summary (one row per market).
-    Specialised for H2H (AvB) files.
-    
-    Returns market-level aggregated data with winner stats attached.
-    Useful for market-level EDA, not for backtesting.
-    """  
+    """Collapses runner-level summary into market-level summary (one row per market). \
+    Useful for market-level EDA, not for backtesting. Specialised for H2H (AvB) files.
+
+    Args:
+        df (pd.DataFrame): Runner-level market-summary files \
+            loaded from `load_summary_h2h()`
+
+    Returns:
+        pd.DataFrame: Market-level aggregated data with winner stats attached
+    """    
     winner = df[df["IS_WINNER"]].set_index("MARKET_ID")[
         ["SELECTION_ID", "SELECTION_NAME", "TRAP"]
     ].add_prefix("WINNER_")

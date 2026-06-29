@@ -27,18 +27,22 @@ def get_weather_data(start_date: str = "2025-01-01", end_date: str = "2025-12-31
 	return responses, location_search
 
 def get_weather(date: str, location: str, responses, parameter_index: int, location_search) -> float:
-	"""
-	Returns the 5-hour average weather at a particular location and date-time.
+	"""Returns the 5-hour average weather at a particular location and date-time.
 
-	date: A string starting with the format 'YYYY-MM-DD HH'.
+	Args:
+		date (str): A string starting with the format `'YYYY-MM-DD HH'`.
+		location (str): The meeting's track name (sourced from Watchdog's API). 
+		responses : Weather data for all locations for the entirety of a time period. \
+			Use `get_weather_data()` to fetch this.
+		parameter_index (int): \
+			- `1`: Temperature
+			- `2`: Humidity
+			- `3`: Rain
+		location_search (_type_): _description_		
 	
-	location: A string sourced from Watch Dog API (A meeting's TrackName).
-	
-	responses: Weather data for all locations for the entirety of a time period. Use get_weather_data for this.
-	
-	parameter_index: 1 Temperature | 2 Humidity | 3 Rain
-
-	"""
+	Returns:
+		float: _description_
+	"""	
 	# Process this location's data
 	response = responses[location_search.index[location_search['TRACK'] == location].tolist()[0]]
 

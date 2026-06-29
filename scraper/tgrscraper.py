@@ -10,25 +10,17 @@ from io import StringIO
 def fetch_grh_data(runner_name: str, race_date: datetime.date = None,
                    drop_dnf: bool = True,
                    warn_samples: int = 0) -> pd.DataFrame:
-    """
-    Fetches Race Results data from The Greyhound Recorder for a single greyhound
+    """Fetches Race Results data from The Greyhound Recorder for a single greyhound.
 
-    Parameters
-    ----------
-    runner_name : str
-        Name of the greyhound (e.g. `"Canya Molly"`).
-    race_date : datetime.date
-        Fetch data strictly before this date (default = Today).
-    drop_dnf : bool
-        Drop rows where the dog did not finish (DNF) (default = True).
-    warn_samples : int
-        Warns when table fetched has less than this amount of rows (default = 0).
-    
-    Returns
-    -------
-    pd.DataFrame
-        Data for the greyhound for each race with track information, results, etc.
-    """
+    Args:
+        runner_name (str): Name of the greyhound (e.g. `"Canya Molly"`)
+        race_date (datetime.date, optional): Fetch data strictly before this date (default = Today). Defaults to None.
+        drop_dnf (bool, optional): Drop rows where the dog did not finish (DNF) . Defaults to True.
+        warn_samples (int, optional): Warns when table fetched has less than this amount of rows. Defaults to 0.
+
+    Returns:
+        pd.DataFrame: Data for the greyhound for each race with track information, results, etc.
+    """    
     if race_date is None:
         race_date = datetime.date.today()
 
@@ -63,19 +55,14 @@ def fetch_grh_data(runner_name: str, race_date: datetime.date = None,
     return pd.DataFrame(None)
 
 def fetch_grh_summary(runner_name: str) -> dict:
-    """
-    Fetches specific dog's Racing Record from The Greyhound Recorder
+    """Fetches specific dog's Racing Record from The Greyhound Recorder.
 
-    Parameters
-    ----------
-    runner_name : str
-        Name of the greyhound (e.g. `"Canya Molly"`).
-    
-    Returns
-    -------
-    dict
-        Racing Record values (includes Starts, Wins, etc.)
-    """
+    Args:
+        runner_name (str): Name of the greyhound (e.g. `"Canya Molly"`).
+
+    Returns:
+        dict: Racing Record values (includes Starts, Wins, etc.).
+    """    
     # Fetch data from The Greyhound Recorder
     formatted_name = runner_name.lower().replace(' ', '-').replace("'", "")
     url = f'https://www.thegreyhoundrecorder.com.au/greyhounds/{formatted_name}/'
