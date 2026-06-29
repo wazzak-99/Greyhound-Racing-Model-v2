@@ -43,7 +43,7 @@ def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int |
         if warn:
             print(f"WARNING: failed to fetch data at .../meeting/{meeting_id}!")
 
-def _get_race_ids(meeting_id: int, warn: bool = False) -> list[int]:
+def get_race_ids(meeting_id: int, warn: bool = False) -> list[int]:
     """
     Gets all race IDs for Isolynx, given the `meeting_id`.
 
