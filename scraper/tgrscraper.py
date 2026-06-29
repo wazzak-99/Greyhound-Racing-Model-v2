@@ -1,3 +1,11 @@
+"""
+scraper/tgrscraper.py
+---------------------
+
+Fetches data from The Greyhound Recorder website.
+
+For faster fetching and better data, use `scraper/wdscraper.py`.
+"""
 import pandas as pd
 import numpy as np
 
