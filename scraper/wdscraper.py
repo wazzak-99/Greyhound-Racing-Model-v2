@@ -8,6 +8,7 @@ import pandas as pd
 import numpy as np
 
 import datetime
+import regex as re
 
 import requests
 import cloudscraper
@@ -153,7 +154,10 @@ def fetch_wd_isolynx(meeting_id: int, race_number: int, warn: bool = False) -> d
 # Dog-level data 
 # ---------------------------------------------------------------------------
 
-def get_dog_id(search_term: str, exact_match: bool = True, take: int = 5) -> int | dict | None:
+def _norm_dog_name(s):
+    return ' '.join(re.sub(r'[^\w\s]', '', s.lower()).split())
+
+def get_dog_id(search_term: str, exact_match: bool = True, take: int = 1) -> int | dict | None:
     """Searches Watchdog API with `search_term` and returns the dog ID if found.
 
     Args:
@@ -169,26 +173,29 @@ def get_dog_id(search_term: str, exact_match: bool = True, take: int = 5) -> int
         >>> get_dog_id('Canya Molly')
         965774414
     """    
-    url = f'https://watchdog.grv.org.au/api/public/search?skip=0&take={take}&reverse=0&q={search_term}%27s&mode=all'
+    params = {'skip': 0, 'take': take, 'reverse': 0, 'q': search_term, 'mode': 'all'}
+
     try:
-        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
+        response = requests.get('https://watchdog.grv.org.au/api/public/search', 
+                                params=params, headers=HEADERS, timeout=TIMEOUT_SECONDS
+                                ).json()
 
         data = {}
         for entry in response['entries']:
             data[entry['name']] = entry['id']
 
         if exact_match:
-            if search_term in data:
-                return data[search_term]
+            for name in data:
+                if _norm_dog_name(search_term) == _norm_dog_name(name):
+                    return data[name]
             else:
                 print(f"WARNING: Exact search failed when trying to get dog id, search_term: {search_term}!")
         else:
             return data
     except:
-        print(f"WARNING: failed to get dog_id, search_term: {search_term}!")
-        return {}
+        print(f"WARNING: failed to get dog_id, search_term = {search_term}!")
     
-def fetch_dog_summary(dog_id: int) -> dict:
+def fetch_dog_summary(dog_id: int) -> dict | None:
     """Fetches summary data for a specific dog from Watchdog API.
 
     Args:
@@ -217,26 +224,29 @@ def fetch_dog_summary(dog_id: int) -> dict:
         - `last5` is in oldest-to-latest order of recency.
     """    
     url = f'https://watchdog.grv.org.au/api/public/form/dog/{dog_id}'
-    response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
-    dog = response['bbsubjects'][0]
-    
-    data = {}
-    data['name'] = dog['name'] 
-    data['sex'] = dog['sex']
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
+        dog = response['bbsubjects'][0]
+        
+        data = {}
+        data['name'] = dog['name'] 
+        data['sex'] = dog['sex']
 
-    data['last5'] = dog['last5']
-    data['last_race_date'] = datetime.datetime.fromisoformat(
-        dog['lastRun']['startTime'].replace("Z", "+00:00")
-        ).date()
+        data['last5'] = dog['last5']
+        data['last_race_date'] = datetime.datetime.fromisoformat(
+            dog['lastRun']['startTime'].replace("Z", "+00:00")
+            ).date()
 
+        
+        data['career_starts'] = dog['stats']['career']['starts']
+        data['career_wins'] = dog['stats']['career']['first']
+        data['career_2nd'] = dog['stats']['career']['second']
+        data['career_3rd'] = dog['stats']['career']['third']
+        data['prize_money'] = dog['careerPrizeMoney']
     
-    data['career_starts'] = dog['stats']['career']['starts']
-    data['career_wins'] = dog['stats']['career']['first']
-    data['career_2nd'] = dog['stats']['career']['second']
-    data['career_3rd'] = dog['stats']['career']['third']
-    data['prize_money'] = dog['careerPrizeMoney']
-    
-    return data
+        return data
+    except Exception as e:
+        print(f"WARNING: failed to fetch dog summary: {e}!")
 
 def fetch_dog_form(dog_id: int) -> pd.DataFrame:
     """Fetches form data for a specific dog from Watchdog API
@@ -254,36 +264,39 @@ def fetch_dog_form(dog_id: int) -> pd.DataFrame:
         scraper/wd_form_canya_molly_example.csv
     """    
     url = f'https://watchdog.grv.org.au/api/public/form/dog/{dog_id}'
-    response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
-    form = response['bbsubjects'][0]['recentForm']
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
+        form = response['bbsubjects'][0]['recentForm']
 
-    data = []
-    for race in form:
-        race_data = {}
+        data = []
+        for race in form:
+            race_data = {}
 
 
-        race_data['meeting_id'] = race['meetingId']
-        race_data['race_id'] = race['raceId']
-        race_data['race_number'] = race['raceNumber']
+            race_data['meeting_id'] = race['meetingId']
+            race_data['race_id'] = race['raceId']
+            race_data['race_number'] = race['raceNumber']
 
-        race_data['grade'] = race['gradeCode']
-        race_data['dist'] = race['distance']
-        race_data['count_runners'] = race['countDogsStarted']
-        race_data['box'] = race['box']
-        race_data['start_time'] = datetime.datetime.fromisoformat(
-            race['startTime'].replace("Z", "+00:00")
-            ).date()
-        race_data['track_code'] = race['trackCode']
+            race_data['grade'] = race['gradeCode']
+            race_data['dist'] = race['distance']
+            race_data['count_runners'] = race['countDogsStarted']
+            race_data['box'] = race['box']
+            race_data['start_time'] = datetime.datetime.fromisoformat(
+                race['startTime'].replace("Z", "+00:00")
+                ).date()
+            race_data['track_code'] = race['trackCode']
 
-        race_data['time'] = race['resultTime']
-        race_data['place'] = race['resultPlace']
-        if race['pir'] == None or race['pir'] == '0':
-            race_data['pir'] = None
+            race_data['time'] = race['resultTime']
+            race_data['place'] = race['resultPlace']
+            if race['pir'] == None or race['pir'] == '0':
+                race_data['pir'] = None
 
-        race_data['starting_price'] = race['startingPrice']
+            race_data['starting_price'] = race['startingPrice']
 
-        data.append(race_data)
+            data.append(race_data)
 
-    return pd.DataFrame(data)
+        return pd.DataFrame(data)
+    except:
+        print(f"WARNING: failed to fetch dog form!")
 
         
