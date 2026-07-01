@@ -5,14 +5,11 @@ scraper/wdscraper.py
 Module to fetch data from the [Watchdog GRV website](https://watchdog.grv.org.au/) and API.
 """
 import pandas as pd
+import requests
 import numpy as np
 
 import datetime
 import regex as re
-
-import requests
-import cloudscraper
-from io import StringIO
 
 class race_t:
     def __init__(self, id: int, location: str, date: str, dist: int, rain: int = 0, temp: int = 0, hum: int = 0, times=None):
@@ -35,7 +32,7 @@ TIMEOUT_SECONDS = 3
 # Market-level data / Isolynx
 # ---------------------------------------------------------------------------
 
-def fetch_wd_api(date: datetime.date) -> dict:
+def fetch_wd_api(date: datetime.date | str, warn: bool = False) -> dict | None:
     """Fetches Watchdog public API data for dog races.
 
     Args:
@@ -44,14 +41,24 @@ def fetch_wd_api(date: datetime.date) -> dict:
 
     Returns:
         dict: Dictionary of race names, IDs, etc.
+
+    Examples:
+        >>> fetch_wd_api(datetime.date(2025, 10, 1))
+        
+        >>> fetch_wd_api('2025-10-01')
     """    
-    formatted_date = date.strftime('%Y-%m-%d')
+    formatted_date = date
+    if type(date) == datetime.date:
+        formatted_date = date.strftime('%Y-%m-%d')
     url = f'https://watchdog.grv.org.au/api/public/form/calendar-month/{formatted_date}T00:00:00.000Z'
-    data = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
+    try:
+        data = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS).json()
+        return dict(data)
+    except:
+        if warn:
+            print(f"WARNING: failed to fetch data at .../calendar-month/{formatted_date}...!")
 
-    return dict(data)
-
-def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int | None:
+def _get_race_id(meeting_id: int, race_number: int, warn: bool = False) -> int | None: 
     """Gets the race ID for Isolynx, given the `meeting_id` and `race_number`.
 
     Args:
@@ -193,7 +200,7 @@ def get_dog_id(search_term: str, exact_match: bool = True, take: int = 1) -> int
         else:
             return data
     except:
-        print(f"WARNING: failed to get dog_id, search_term = {search_term}!")
+        print(f"WARNING: failed to get dog_id, search_term: {search_term}!")
     
 def fetch_dog_summary(dog_id: int) -> dict | None:
     """Fetches summary data for a specific dog from Watchdog API.
@@ -243,12 +250,12 @@ def fetch_dog_summary(dog_id: int) -> dict | None:
         data['career_2nd'] = dog['stats']['career']['second']
         data['career_3rd'] = dog['stats']['career']['third']
         data['prize_money'] = dog['careerPrizeMoney']
-    
+        
         return data
-    except Exception as e:
-        print(f"WARNING: failed to fetch dog summary: {e}!")
+    except:
+        print(f"WARNING: failed to fetch dog summary, dog_id: {dog_id}!")
 
-def fetch_dog_form(dog_id: int) -> pd.DataFrame:
+def fetch_dog_form(dog_id: int) -> pd.DataFrame: 
     """Fetches form data for a specific dog from Watchdog API
 
     Args:
@@ -297,6 +304,5 @@ def fetch_dog_form(dog_id: int) -> pd.DataFrame:
 
         return pd.DataFrame(data)
     except:
-        print(f"WARNING: failed to fetch dog form!")
-
+        print(f"WARNING: failed to fetch dog form, dog_id: {dog_id}!")
         
