@@ -79,7 +79,7 @@ class Race:
         self.sigma      = sigma
         self.n          = len(runners)
         self._is_fitted = False
-        self.gh_params = make_gh_nodes(gh_points)
+        self.gh_params  = make_gh_nodes(gh_points)
 
     def _loss(self, free_mu: np.ndarray, target_q: np.ndarray) -> float:
         """
