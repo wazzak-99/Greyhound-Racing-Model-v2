@@ -61,6 +61,22 @@ COLUMN_EXTRACTORS: dict[str, ColumnExtractor] = {
     "best_lay_size": lambda mb, r, rd: _gbp_to_aud(
         r.ex.available_to_lay[0].size if r.ex.available_to_lay else None, mb
     ),
+    "2_back_price": lambda mb, r, rd: r.ex.available_to_back[1].price if len(r.ex.available_to_back) >= 2 else None,
+    "2_back_size": lambda mb, r, rd: _gbp_to_aud(
+        r.ex.available_to_back[1].size if len(r.ex.available_to_back) >= 2 else None, mb
+    ),
+    "2_lay_price": lambda mb, r, rd: r.ex.available_to_lay[1].price if len(r.ex.available_to_lay) >= 2 else None,
+    "2_lay_size": lambda mb, r, rd: _gbp_to_aud(
+        r.ex.available_to_lay[1].size if len(r.ex.available_to_lay) >= 2 else None, mb
+    ),    
+    "3_back_price": lambda mb, r, rd: r.ex.available_to_back[2].price if len(r.ex.available_to_back) >= 3 else None,
+    "3_back_size": lambda mb, r, rd: _gbp_to_aud(
+        r.ex.available_to_back[2].size if len(r.ex.available_to_back) >= 3 else None, mb
+    ),
+    "3_lay_price": lambda mb, r, rd: r.ex.available_to_lay[2].price if len(r.ex.available_to_lay) >= 3 else None,
+    "3_lay_size": lambda mb, r, rd: _gbp_to_aud(
+        r.ex.available_to_lay[2].size if len(r.ex.available_to_lay) >= 3 else None, mb
+    ),    
     "adjustment_factor": lambda mb, r, rd: rd.adjustment_factor if rd else None,
 }
 
