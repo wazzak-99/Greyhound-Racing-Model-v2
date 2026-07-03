@@ -1,2 +1,4 @@
 /data/raw/market_stream/*
+/data/raw/temp/*
+local
 .vscode
