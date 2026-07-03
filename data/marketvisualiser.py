@@ -96,10 +96,7 @@ def apply_tick(state: dict, tick_df: pd.DataFrame, max_depth: int) -> None:
 
 
 def state_at(ticks: list[pd.DataFrame], idx: int, max_depth: int) -> dict:
-    """Build state from scratch by replaying ticks[0..idx]. Only use this for jumps
-    backward (or the very first render) -- for stepping forward, mutate the existing
-    state with apply_tick() instead, since replaying from 0 every time is O(n) per
-    step and O(n^2) overall for a full pass through the file.
+    """Build state from scratch by replaying ticks[0..idx].
     """
     state: dict = {}
     for i in range(idx + 1):
@@ -137,17 +134,6 @@ def trades_since(
 ) -> dict:
     """Return {selection_name: 'back' | 'lay'} for runners that traded between the
     last-displayed tick and the tick about to be displayed.
-
-    The traded price is matched against the *previous* best back/lay price (not the
-    new one) because a full match at the best price typically moves that price away
-    in the same update, so the new best price rarely equals the traded price.
-
-    If `total_runner_matched` is available, a trade is only attributed to a runner
-    when *that runner's own* matched volume grew -- this avoids false positives where
-    the market's total_matched grew because a *different* runner traded, while this
-    runner's last_price_traded just happened to still equal its previous price.
-    Without that column, we fall back to a market-level check (any trade at all,
-    based on total_matched increasing) which can misattribute in exactly that way.
     """
     if idx <= prev_idx:
         return {}
