@@ -15,6 +15,8 @@ import os
 import tempfile
 from pathlib import Path
 from typing import Callable, Iterable, Optional
+import math
+import re
 
 import betfairlightweight
 import pandas as pd
@@ -37,6 +39,13 @@ def _gbp_to_aud(amount: Optional[float], market_book: MarketBook) -> Optional[fl
         return None
     return round(_CURRENCY_CONVERTER.convert(amount, "GBP", "AUD", date=market_book.publish_time.date()), 2)
 
+def _clean_price(x) -> Optional[float]:
+    if x is None:
+        return None
+    x = float(x)
+    if math.isinf(x) or x <= 1.0:
+        return None
+    return x
 
 COLUMN_EXTRACTORS: dict[str, ColumnExtractor] = {
     "publish_time": lambda mb, r, rd: mb.publish_time,
@@ -76,9 +85,22 @@ COLUMN_EXTRACTORS: dict[str, ColumnExtractor] = {
     "3_lay_price": lambda mb, r, rd: r.ex.available_to_lay[2].price if len(r.ex.available_to_lay) >= 3 else None,
     "3_lay_size": lambda mb, r, rd: _gbp_to_aud(
         r.ex.available_to_lay[2].size if len(r.ex.available_to_lay) >= 3 else None, mb
-    ),    
-    "adjustment_factor": lambda mb, r, rd: rd.adjustment_factor if rd else None,
+    ),
+    "sp_near": lambda mb, r, rd: _clean_price(r.sp.near_price),
+    "sp_far": lambda mb, r, rd: _clean_price(r.sp.far_price),
+    "sp": lambda mb, r, rd: _clean_price(r.sp.actual_sp),
+    "adjustment_factor": lambda mb, r, rd: rd.adjustment_factor if (rd and rd.adjustment_factor != 0.0) else None,
+    "runner_status": lambda mb, r, rd: rd.status if rd else None, # ACTIVE / WINNER / LOSER / REMOVED
 }
+
+ALL_COLUMNS = [
+    "publish_time", "market_id", "event_id", "market_time", "market_type",
+    "market_name", "venue", "status", "inplay", "selection_id", "selection_name",
+    "last_price_traded", "total_matched", "total_runner_matched", "best_back_price",
+    "best_back_size", "best_lay_price", "best_lay_size", "2_back_price", "2_back_size",
+    "2_lay_price", "2_lay_size", "3_back_price", "3_back_size", "3_lay_price", 
+    "3_lay_size", "sp_near", "sp_far", "sp", "adjustment_factor", "runner_status"
+]
 
 DEFAULT_COLUMNS = [
     "publish_time",
@@ -113,8 +135,9 @@ class BetfairStreamLoader:
         conflate_seconds (float | None, optional): Minimum gap, in seconds, between \
             two logged snapshots of the same market. `None` logs every update \
             with no conflation. Defaults to None.
-        status_filter (Iterable[str] | None, optional): Only log rows where \
-            `market_book.status` is in this set, e.g. `{"OPEN"}`. Defaults to None.
+        market_type_filter (Iterable[str] | None, optional): Only log rows where \
+            `market_book.market_definition.market_type` is in this set, e.g. `{"WIN"}`. \
+            Defaults to None.
         selection_ids (Iterable[int] | None, optional): Restrict output to these \
             selection_ids only. Defaults to None (all runners).
         extra_columns (dict[str, ColumnExtractor] | None, optional): Extra/override \
@@ -124,7 +147,7 @@ class BetfairStreamLoader:
         >>> loader = BetfairStreamLoader(
         ...     columns=["publish_time", "selection_id", "selection_name", "total_matched"],
         ...     conflate_seconds=5,
-        ...     status_filter={"OPEN"},
+        ...     market_type_filter={"WIN"},
         ... )
         >>> df = loader.load("data/raw/market_stream/.../1.249249319.bz2")
     """
@@ -133,7 +156,7 @@ class BetfairStreamLoader:
         self,
         columns: Iterable[str] = DEFAULT_COLUMNS,
         conflate_seconds: Optional[float] = None,
-        status_filter: Optional[Iterable[str]] = None,
+        market_type_filter: Optional[Iterable[str]] = None,
         selection_ids: Optional[Iterable[int]] = None,
         extra_columns: Optional[dict[str, ColumnExtractor]] = None,
     ) -> None:
@@ -148,14 +171,17 @@ class BetfairStreamLoader:
         self.columns = columns
 
         self.conflate_seconds = conflate_seconds
-        self.status_filter = set(status_filter) if status_filter else None
+        self.market_type_filter = set(market_type_filter) if market_type_filter else None
         self.selection_ids = set(selection_ids) if selection_ids else None
 
     # ---------------------------------------------------------------------------
     # Filtering
     # ---------------------------------------------------------------------------
     def _passes_filters(self, market_book: MarketBook) -> bool:
-        if self.status_filter and market_book.status not in self.status_filter:
+        if (
+            self.market_type_filter
+            and market_book.market_definition.market_type not in self.market_type_filter
+        ):
             return False
         return True
 
@@ -238,8 +264,8 @@ class BetfairStreamLoader:
             for row in self._iter_rows(bz2_path):
                 writer.writerow(row)
 
-    def load_glob(self, pattern: str) -> pd.DataFrame:
-        """Load and concatenate all .bz2 files matching a glob pattern.
+    def load_glob_to_csv(self, pattern: str) -> None:
+        """Load all .bz2 files matching a glob pattern and write to CSV.
 
         Raises:
             FileNotFoundError: No files matched the glob pattern.
@@ -247,5 +273,20 @@ class BetfairStreamLoader:
         files = sorted(glob.glob(pattern))
         if not files:
             raise FileNotFoundError(f"No files matched: {pattern}")
-        frames = [self.load(f) for f in files]
-        return pd.concat(frames, ignore_index=True)
+        frames = []
+        for f in files:
+            frame = self.load(f)
+            if len(frame) == 0:
+                continue
+            frames.append(frame)
+            frame.to_csv(f'{Path(f).stem}.csv', index=False)
+
+
+# Load processed stream CSV files 
+def load_stream(path: str | Path) -> pd.DataFrame:
+    """Load a single pre-processed stream CSV"""
+    return pd.read_csv(path, parse_dates=["publish_time", "market_time"])
+
+def race_key(event_id, market_time) -> str:
+    """Uniquely identifies a single race"""
+    return f"{event_id}|{pd.Timestamp(market_time).isoformat()}"

@@ -1,0 +1,26 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-23 06:34:43.260000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,SUSPENDED,False,4543758,1. Pressure Point,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-23 06:34:43.260000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,SUSPENDED,False,85195084,2. Adhana Tori,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-23 06:34:43.260000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,SUSPENDED,False,90011348,4. Urana Space,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-23 06:34:43.260000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,SUSPENDED,False,90222691,6. Victa Howard,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-23 06:34:43.260000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,SUSPENDED,False,90222692,8. Shes A Jumbo,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-23 06:34:44.263000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,4543758,1. Pressure Point,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 06:34:44.263000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,85195084,2. Adhana Tori,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 06:34:44.263000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90011348,4. Urana Space,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 06:34:44.263000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222691,6. Victa Howard,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 06:34:44.263000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222692,8. Shes A Jumbo,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:24:19.063000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,4543758,1. Pressure Point,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:24:19.063000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,85195084,2. Adhana Tori,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:24:19.063000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90011348,4. Urana Space,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:24:19.063000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222691,6. Victa Howard,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:24:19.063000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222692,8. Shes A Jumbo,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:33:36.725000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,4543758,1. Pressure Point,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:33:36.725000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,85195084,2. Adhana Tori,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:33:36.725000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90011348,4. Urana Space,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:33:36.725000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222691,6. Victa Howard,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 07:33:36.725000+00:00,1.249495181,34877305,2025-10-24 02:16:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222692,8. Shes A Jumbo,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 21:59:52.944000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,4543758,1. Pressure Point,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 21:59:52.944000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,85195084,2. Adhana Tori,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 21:59:52.944000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90011348,4. Urana Space,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 21:59:52.944000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222691,6. Victa Howard,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-23 21:59:52.944000+00:00,1.249495181,34877305,2025-10-24 02:14:00+00:00,PLACE,To Be Placed,Murray Bridge,CLOSED,False,90222692,8. Shes A Jumbo,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

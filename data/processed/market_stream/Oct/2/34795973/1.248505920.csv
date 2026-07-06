@@ -1,0 +1,21 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-02 03:40:03.483000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,78212014,7. Exceeding,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 03:40:03.483000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,67560653,8. Examiner,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 03:43:05.342000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,78212014,7. Exceeding,,0.0,0.0,1.74,20.29,,,1.64,23.45,,,,,,,,,,,ACTIVE
+2025-10-02 03:43:05.342000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,67560653,8. Examiner,,0.0,0.0,1.84,17.87,,,1.74,20.29,,,,,,,,,,,ACTIVE
+2025-10-02 05:16:08.691000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,78212014,7. Exceeding,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 05:16:08.691000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,67560653,8. Examiner,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 05:16:09.967000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,78212014,7. Exceeding,,0.0,0.0,1.74,20.29,,,1.64,23.45,,,,,,,,,,,ACTIVE
+2025-10-02 05:16:09.967000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,67560653,8. Examiner,,0.0,0.0,1.84,17.87,,,1.74,20.29,,,,,,,,,,,ACTIVE
+2025-10-02 05:30:23.323000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,78212014,7. Exceeding,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 05:30:23.323000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,67560653,8. Examiner,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 05:30:25.308000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,78212014,7. Exceeding,,0.0,0.0,1.74,20.29,,,1.64,23.45,,,,,,,,,,,ACTIVE
+2025-10-02 05:30:25.308000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,OPEN,False,67560653,8. Examiner,,0.0,0.0,1.84,17.87,,,1.74,20.29,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:23.978000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,SUSPENDED,False,78212014,7. Exceeding,,0.0,0.0,1.74,20.29,,,1.64,23.45,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:23.978000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,SUSPENDED,False,67560653,8. Examiner,,0.0,0.0,1.84,17.87,,,1.74,20.29,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:53.214000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,SUSPENDED,False,78212014,7. Exceeding,,0.0,0.0,1.74,20.29,,,1.64,23.45,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:53.214000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,SUSPENDED,False,67560653,8. Examiner,,0.0,0.0,1.84,17.87,,,1.74,20.29,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:53.214000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,SUSPENDED,False,78212014,7. Exceeding,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:53.214000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,SUSPENDED,False,67560653,8. Examiner,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-02 06:31:54.046000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,CLOSED,False,78212014,7. Exceeding,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-02 06:31:54.046000+00:00,1.248505920,34795973,2025-10-02 13:02:00+00:00,MATCH_BET,Exceeding v Examiner,Mandurah,CLOSED,False,67560653,8. Examiner,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

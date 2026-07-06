@@ -1,0 +1,17 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,83119835,1. Burringbar Rebel,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,80895946,2. Iommi,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,66758629,3. Charlis Begonia,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,77136872,4. Misty Bonus,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,68490123,5. Hannah Goanna,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,73104046,6. Sweetest Smile,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,77729789,7. Why A Macie,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:42.835000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,SUSPENDED,False,72096970,8. Dashing Dennis,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,83119835,1. Burringbar Rebel,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,80895946,2. Iommi,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,66758629,3. Charlis Begonia,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,77136872,4. Misty Bonus,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,68490123,5. Hannah Goanna,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,73104046,6. Sweetest Smile,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,77729789,7. Why A Macie,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:16:43.834000+00:00,1.248698530,34814621,2025-10-07 06:24:00+00:00,WIN,R8 411m Heat,Casino,CLOSED,False,72096970,8. Dashing Dennis,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

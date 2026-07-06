@@ -1,0 +1,16 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-18 23:13:42.955000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,SUSPENDED,False,75718838,1. Zydeco,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-18 23:13:42.955000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,SUSPENDED,False,88734771,2. Feed The Flames,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-18 23:13:42.955000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,SUSPENDED,False,78002300,4. Mum Knows Best,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-18 23:13:42.955000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,SUSPENDED,False,87768928,6. Canya Keep Cool,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-18 23:13:42.955000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,SUSPENDED,False,89265512,8. Enigma Dream,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-18 23:13:43.957000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,75718838,1. Zydeco,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:13:43.957000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,88734771,2. Feed The Flames,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:13:43.957000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,78002300,4. Mum Knows Best,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:13:43.957000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,87768928,6. Canya Keep Cool,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:13:43.957000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,89265512,8. Enigma Dream,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:25:36.199000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,75718838,1. Zydeco,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:25:36.199000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,88734771,2. Feed The Flames,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:25:36.199000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,78002300,4. Mum Knows Best,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:25:36.199000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,87768928,6. Canya Keep Cool,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-18 23:25:36.199000+00:00,1.249239285,34858727,2025-10-19 09:02:00+00:00,PLACE,To Be Placed,Darwin,CLOSED,False,89265512,8. Enigma Dream,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

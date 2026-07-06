@@ -1,0 +1,13 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-07 08:23:26.526000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,SUSPENDED,False,74900492,1. Petes Entity,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:23:26.526000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,SUSPENDED,False,82641739,2. Aston Ryan,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:23:26.526000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,SUSPENDED,False,51178794,4. Crackerjack Bull,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:23:26.526000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,SUSPENDED,False,68568638,5. Summer Spritz,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:23:26.526000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,SUSPENDED,False,85780173,7. Super Speed,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:23:26.526000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,SUSPENDED,False,61933182,8. Super Tone,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:23:27.524000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,CLOSED,False,74900492,1. Petes Entity,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:23:27.524000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,CLOSED,False,82641739,2. Aston Ryan,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:23:27.524000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,CLOSED,False,51178794,4. Crackerjack Bull,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:23:27.524000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,CLOSED,False,68568638,5. Summer Spritz,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:23:27.524000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,CLOSED,False,85780173,7. Super Speed,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:23:27.524000+00:00,1.248699073,34814693,2025-10-07 05:09:00+00:00,WIN,R4 460m Gr5,Geelong,CLOSED,False,61933182,8. Super Tone,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

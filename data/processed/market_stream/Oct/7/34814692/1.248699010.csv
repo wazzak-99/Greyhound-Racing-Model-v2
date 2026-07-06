@@ -1,0 +1,17 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,78083465,1. Novas Fern,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,77387131,2. Moraine Demon,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,89437822,3. Cruising Nat,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,89437823,4. Marli Moo,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,86431623,5. Raven Xander,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,84223846,6. Zipping Oreilly,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,86695204,7. Belair Spirit,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:06.561000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,SUSPENDED,False,85213930,8. Aston Gosset,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,78083465,1. Novas Fern,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,77387131,2. Moraine Demon,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,89437822,3. Cruising Nat,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,89437823,4. Marli Moo,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,86431623,5. Raven Xander,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,84223846,6. Zipping Oreilly,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,86695204,7. Belair Spirit,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:14:07.560000+00:00,1.248699010,34814692,2025-10-07 05:14:00+00:00,WIN,R7 450m Gr6/7,Warrnambool,CLOSED,False,85213930,8. Aston Gosset,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

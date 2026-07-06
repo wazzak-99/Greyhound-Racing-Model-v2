@@ -1,0 +1,13 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-07 08:32:25.475000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,SUSPENDED,False,86621556,1. Elbows Alleyway,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:32:25.475000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,SUSPENDED,False,81435695,2. Fancy In Design,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:32:25.475000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,SUSPENDED,False,54368637,4. Ultimate,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:32:25.475000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,SUSPENDED,False,79598398,5. Wirrulla Joy,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:32:25.475000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,SUSPENDED,False,88780356,7. Lefevre Gold,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:32:25.475000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,SUSPENDED,False,72989577,8. South Girls,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-07 08:32:26.477000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,CLOSED,False,86621556,1. Elbows Alleyway,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:32:26.477000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,CLOSED,False,81435695,2. Fancy In Design,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:32:26.477000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,CLOSED,False,54368637,4. Ultimate,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:32:26.477000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,CLOSED,False,79598398,5. Wirrulla Joy,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:32:26.477000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,CLOSED,False,88780356,7. Lefevre Gold,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-07 08:32:26.477000+00:00,1.248698860,34814688,2025-10-07 08:19:00+00:00,PLACE,To Be Placed,Angle Park,CLOSED,False,72989577,8. South Girls,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED

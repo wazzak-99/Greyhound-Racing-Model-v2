@@ -1,0 +1,16 @@
+publish_time,market_id,event_id,market_time,market_type,market_name,venue,status,inplay,selection_id,selection_name,last_price_traded,total_matched,total_runner_matched,best_back_price,best_back_size,best_lay_price,best_lay_size,2_back_price,2_back_size,2_lay_price,2_lay_size,3_back_price,3_back_size,3_lay_price,3_lay_size,sp_near,sp_far,sp,adjustment_factor,runner_status
+2025-10-25 07:53:26.442000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,SUSPENDED,False,65637330,1. Magic Tom,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-25 07:53:26.442000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,SUSPENDED,False,63085432,2. Magic Nancy,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-25 07:53:26.442000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,SUSPENDED,False,67661941,4. Rough Girl Slim,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-25 07:53:26.442000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,SUSPENDED,False,78212951,6. Lap To Burn,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-25 07:53:26.442000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,SUSPENDED,False,64343583,8. Dirty Dash,,0.0,0.0,,,,,,,,,,,,,,,,,ACTIVE
+2025-10-25 07:53:27.443000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,65637330,1. Magic Tom,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 07:53:27.443000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,63085432,2. Magic Nancy,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 07:53:27.443000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,67661941,4. Rough Girl Slim,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 07:53:27.443000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,78212951,6. Lap To Burn,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 07:53:27.443000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,64343583,8. Dirty Dash,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 08:14:46.205000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,65637330,1. Magic Tom,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 08:14:46.205000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,63085432,2. Magic Nancy,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 08:14:46.205000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,67661941,4. Rough Girl Slim,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 08:14:46.205000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,78212951,6. Lap To Burn,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
+2025-10-25 08:14:46.205000+00:00,1.249580783,34885144,2025-10-26 04:24:00+00:00,PLACE,To Be Placed,Mount Gambier,CLOSED,False,64343583,8. Dirty Dash,,0.0,0.0,,,,,,,,,,,,,,,,,REMOVED
