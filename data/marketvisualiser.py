@@ -1,20 +1,27 @@
-"""Step through a Betfair market-stream CSV (as produced by streamloaders.py) tick by tick.
+"""
+data/marketvisualiser.py
+------------------------
+
+Step through a Betfair market-stream CSV (as produced by streamloaders.py) tick by tick.
 
 Usage:
-    `python visualize_market.py path/to/market.csv [--max-columns 3]`
+    `python marketvisualiser.py path/to/market.csv [--max-columns 3]`
 
 ## Notes:
     - `publish_time` in the market CSV must be in chronological (non-decreasing) order
 """
-
 from __future__ import annotations
 
 import argparse
 import bisect
 import os
-import sys
+import msvcrt
 
 import pandas as pd
+
+# ---------------------------------------------------------------------------
+# Constants and output formatting
+# ---------------------------------------------------------------------------
 
 GRAY = "\033[90m"
 WHITE = "\033[97m"
@@ -29,13 +36,11 @@ NAME_WIDTH = 20
 MAX_DEPTH = 3
 
 
-import msvcrt
-
 def read_key() -> str:
     ch = msvcrt.getch()
     if ch in (b"\x00", b"\xe0"):
         ch2 = msvcrt.getch()
-        return {b"M": "right", b"K": "left"}.get(ch2, "")
+        return {b"M": "right", b"K": "left"}.get(ch2, "") 
     if ch == b"\r":
         return "right"
     if ch == b" ":
@@ -48,6 +53,9 @@ def read_key() -> str:
 def clear_screen() -> None:
     os.system("cls" if os.name == "nt" else "clear")
 
+# ---------------------------------------------------------------------------
+# CSV reading
+# ---------------------------------------------------------------------------
 
 def depth_columns(depth: int) -> tuple[str, str, str, str]:
     if depth == 1:
@@ -69,15 +77,24 @@ def detect_max_depth(columns, max_columns: int = MAX_DEPTH) -> int:
     return depth
 
 
-def load_ticks(csv_path: str, max_columns: int = MAX_DEPTH) -> tuple[list[pd.DataFrame], list[pd.Timestamp], int, bool]:
+def load_ticks(csv_path: str, max_columns: int = MAX_DEPTH) -> tuple[list[pd.DataFrame], list[pd.Timestamp], int]:
+    """Loads a CSV and returns lists of each tick and important values."""
     df = pd.read_csv(csv_path)
     df["publish_time"] = pd.to_datetime(df["publish_time"], utc=True, format="ISO8601")
+    if "market_time" in df.columns:
+        df["market_time"] = pd.to_datetime(df["market_time"], utc=True, format="ISO8601")
     df = df.sort_values("publish_time")
+
     max_depth = detect_max_depth(df.columns, max_columns)
-    has_runner_matched = "total_runner_matched" in df.columns
-    ticks = [g for _, g in df.groupby("publish_time", sort=False)]
-    tick_times = [pd.Timestamp(t["publish_time"].iat[0]) for t in ticks]
-    return ticks, tick_times, max_depth, has_runner_matched
+
+    # Get a list of DataFrames, each DataFrame has all the rows with the same publish_time
+    # in chronological order
+    tick_dfs = [g for _, g in df.groupby("publish_time", sort=False)]
+
+    # Get the list of `publish_time`s in chronological order
+    tick_times = [pd.Timestamp(t["publish_time"].iat[0]) for t in tick_dfs]
+    
+    return tick_dfs, tick_times, max_depth
 
 
 def apply_tick(state: dict, tick_df: pd.DataFrame, max_depth: int) -> None:
@@ -95,34 +112,31 @@ def apply_tick(state: dict, tick_df: pd.DataFrame, max_depth: int) -> None:
         state[r["selection_name"]] = depths
 
 
-def state_at(ticks: list[pd.DataFrame], idx: int, max_depth: int) -> dict:
-    """Build state from scratch by replaying ticks[0..idx].
-    """
-    state: dict = {}
-    for i in range(idx + 1):
-        apply_tick(state, ticks[i], max_depth)
+def state_at(tick_dfs: list[pd.DataFrame], idx: int, max_depth: int) -> dict:
+    """Build and return the `state` dictionary at the `idx`-th tick"""
+    state: dict = {} # selection_name: {1: depth_columns(1), ...}
+    apply_tick(state, tick_dfs[idx], max_depth)
     return state
 
 
 def apply_runner_matched_tick(runner_matched: dict, tick_df: pd.DataFrame) -> None:
-    """Mutate `runner_matched` in place with the total_runner_matched values of a
+    """Mutate `runner_matched` in place with the total_runner_matched values of a 
     single tick, if that column exists in the CSV."""
-    if "total_runner_matched" not in tick_df.columns:
-        return
     for _, r in tick_df.iterrows():
         trm = r["total_runner_matched"]
         if pd.notna(trm):
             runner_matched[r["selection_name"]] = trm
 
 
-def runner_matched_at(ticks: list[pd.DataFrame], idx: int, has_runner_matched: bool) -> dict:
-    runner_matched: dict = {}
-    if not has_runner_matched:
-        return runner_matched
-    for i in range(idx + 1):
-        apply_runner_matched_tick(runner_matched, ticks[i])
+def runner_matched_at(tick_dfs: list[pd.DataFrame], idx: int) -> dict:
+    """Build and return the `runner_matched` dictionary at the `idx`-th tick."""
+    runner_matched: dict = {} # selection_name: total_runner_matched
+    apply_runner_matched_tick(runner_matched, tick_dfs[idx])
     return runner_matched
 
+# ---------------------------------------------------------------------------
+# Helper functions for rendering
+# ---------------------------------------------------------------------------
 
 def trades_since(
     ticks: list[pd.DataFrame],
@@ -130,64 +144,59 @@ def trades_since(
     idx: int,
     prev_state: dict,
     prev_runner_matched: dict,
-    has_runner_matched: bool,
 ) -> dict:
-    """Return {selection_name: 'back' | 'lay'} for runners that traded between the
+    """Return {selection_name: 'back' | 'lay' | 'both'} for runners that traded between the
     last-displayed tick and the tick about to be displayed.
     """
+    # not moving forward
     if idx <= prev_idx:
         return {}
 
     trades: dict = {}
 
-    if has_runner_matched:
-        running = dict(prev_runner_matched)
-        for i in range(prev_idx + 1, idx + 1):
-            for _, r in ticks[i].iterrows():
-                name = r["selection_name"]
-                trm = r["total_runner_matched"]
-                if pd.isna(trm):
-                    continue
-                prev_trm = running.get(name)
-                if prev_trm is not None and trm > prev_trm:
-                    price = r["last_price_traded"]
-                    if pd.notna(price):
-                        prev_back, _, prev_lay, _ = prev_state.get(name, {}).get(
-                            1, (None, None, None, None)
-                        )
-                        if prev_back is not None and pd.notna(prev_back) and abs(prev_back - price) < 1e-6:
-                            trades[name] = "back"
-                        elif prev_lay is not None and pd.notna(prev_lay) and abs(prev_lay - price) < 1e-6:
-                            trades[name] = "lay"
-                running[name] = trm
-        return trades
-
-    prev_matched = ticks[prev_idx]["total_matched"].iat[0]
-    curr_matched = ticks[idx]["total_matched"].iat[0]
-    if not (pd.notna(curr_matched) and pd.notna(prev_matched) and curr_matched > prev_matched):
-        return {}
-
+    # traverse through all rows between `prev_idx` and `idx`
+    # `running` tells us when `total_runner_matched` increases
+    running = dict(prev_runner_matched)
     for i in range(prev_idx + 1, idx + 1):
         for _, r in ticks[i].iterrows():
-            price = r["last_price_traded"]
-            if pd.isna(price):
-                continue
             name = r["selection_name"]
-            prev_back, _, prev_lay, _ = prev_state.get(name, {}).get(1, (None, None, None, None))
-            if prev_back is not None and pd.notna(prev_back) and abs(prev_back - price) < 1e-6:
-                trades[name] = "back"
-            elif prev_lay is not None and pd.notna(prev_lay) and abs(prev_lay - price) < 1e-6:
-                trades[name] = "lay"
+            trm = r["total_runner_matched"]
+            if pd.isna(trm):
+                continue
+            prev_trm = running.get(name)
+            if prev_trm is not None and trm > prev_trm:
+                price = r["last_price_traded"]
+                prev_back, _, prev_lay, _ = prev_state.get(name, {}).get(
+                    1, (None, None, None, None)
+                )
+                if pd.isna(price) or pd.isna(prev_back) or pd.isna(prev_lay):
+                    continue
+                
+                # back side got matched
+                if price <= prev_back:
+                    if trades.get(name) == "lay":
+                        trades[name] = "both"
+                    else:
+                        trades[name] = "back"
+
+                # lay side got matched
+                elif price >= prev_lay:
+                    if trades.get(name) == "back":
+                        trades[name] = "both"
+                    else:
+                        trades[name] = "lay"
+            running[name] = trm
     return trades
 
 
-def seek_index(tick_times: list[pd.Timestamp], query: str) -> int | None:
+def seek_index(tick_times: list[pd.Timestamp], query: str) -> int | None: 
     """Resolve a user-typed query to a tick index.
     """
     query = query.strip()
     if not query:
         return None
 
+    # user wishes to seek by index
     if query.isdigit():
         n = int(query)
         if 1 <= n <= len(tick_times):
@@ -195,26 +204,63 @@ def seek_index(tick_times: list[pd.Timestamp], query: str) -> int | None:
         return None
 
     ts0 = tick_times[0]
-    text = query
-    if "-" not in text and "/" not in text:
-        text = f"{ts0.strftime('%Y-%m-%d')} {text}"
 
+    # user gave an explicit date (and optionally a time)
+    if "-" in query or "/" in query:
+        try:
+            target = pd.Timestamp(query)
+        except (ValueError, TypeError):
+            return None
+        target = target.tz_localize(ts0.tzinfo) if target.tzinfo is None else target.tz_convert(ts0.tzinfo)
+        j = bisect.bisect_left(tick_times, target)
+        return min(j, len(tick_times) - 1)
+
+    # user gave just a time (no date)
+    # markets can span multiple days, scan each row in chronological order
+    # and return the first one where a tick actually exists at or right after that time
     try:
-        target = pd.Timestamp(text)
+        target_time = pd.Timestamp(f"1900-01-01 {query}").time()
     except (ValueError, TypeError):
         return None
 
-    if ts0.tzinfo is not None:
-        target = target.tz_localize(ts0.tzinfo) if target.tzinfo is None else target.tz_convert(ts0.tzinfo)
+    dates = []
+    last_date = None
+    for t in tick_times:
+        d = t.date()
+        if d != last_date:
+            dates.append(d)
+            last_date = d
 
-    j = bisect.bisect_left(tick_times, target)
-    return min(j, len(tick_times) - 1)
+    for d in dates:
+        candidate = pd.Timestamp.combine(d, target_time).tz_localize(ts0.tzinfo)
+        j = bisect.bisect_left(tick_times, candidate)
+        if j < len(tick_times) and tick_times[j].date() == d:
+            return j
 
+    return None
+
+
+def format_to_scheduled_off(delta: pd.Timedelta) -> str:
+    """Format to_scheduled_off"""
+    seconds = int(delta.total_seconds())
+    if seconds < 0:
+        return f"T+{-seconds}"
+    if seconds < 240:
+        return f"T-{seconds}"
+    minutes = seconds // 60
+    if minutes < 120:
+        return f"T-{minutes}m"
+    hours = seconds // 3600
+    return f"T-{hours}h"
+
+
+# ---------------------------------------------------------------------------
+# Rendering
+# ---------------------------------------------------------------------------
 
 def cell(value, color: str) -> str:
     s = f"{value:>{FIELD_WIDTH}.2f}" if pd.notna(value) else " " * FIELD_WIDTH
     return f"{color}{s}{RESET}"
-
 
 def render(
     ticks: list[pd.DataFrame],
@@ -223,7 +269,6 @@ def render(
     state: dict,
     max_depth: int,
     trades: dict | None = None,
-    show_runner_matched_warning: bool = False,
 ) -> None:
     trades = trades or {}
     clear_screen()
@@ -238,14 +283,13 @@ def render(
         for col in ("market_name", "venue", "status")
         if col in ticks[idx].columns
     ]
+    if "market_time" in ticks[idx].columns:
+        market_time = ticks[idx]["market_time"].iat[0]
+        if pd.notna(market_time):
+            info_fields.append(format_to_scheduled_off(market_time - tick_times[idx]))
     if info_fields:
         print(f"{GRAY}" + "  |  ".join(str(f) for f in info_fields) + f"{RESET}")
 
-    if show_runner_matched_warning:
-        print(
-            f"{RED}WARNING: The golden indicator may be inaccurate! "
-            f"Please include total_runner_matched in the market CSV.{RESET}"
-        )
     print(f"{GRAY}{'=' * 80}{RESET}")
     print()
     total_matched = ticks[idx]["total_matched"].iat[0]
@@ -254,8 +298,8 @@ def render(
 
     for name, depths in state.items():
         side = trades.get(name)
-        gold_back = side == "back"
-        gold_lay = side == "lay"
+        gold_back = side == "both" or side == "back"
+        gold_lay = side == "both" or side == "lay"
 
         # farthest depth on the outside, best (depth 1) in the middle
         back_price_cells = [
@@ -291,6 +335,25 @@ def render(
     print(f"{GRAY}{'=' * 80}{RESET}")
     print(f"{GRAY}[{idx + 1}/{len(ticks)}]  [←] prev   [→] next   [SPACE] seek   [q] quit{RESET}")
 
+NECESSARY_COLUMNS = [
+    "publish_time",
+    "selection_name",
+    "last_price_traded",
+    "total_matched",
+    "total_runner_matched",
+    "best_back_price",
+    "best_back_size",
+    "best_lay_price",
+    "best_lay_size"
+]
+
+def validate_csv(csv_path: str) -> list[str]:
+    df = pd.read_csv(csv_path)
+    cols_not_in = []
+    for col in NECESSARY_COLUMNS:
+        if col not in df.columns:
+            cols_not_in.append(col)
+    return cols_not_in
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -304,19 +367,22 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    ticks, tick_times, max_depth, has_runner_matched = load_ticks(args.csv_path, args.max_columns)
+    if (cols_not_in := validate_csv(args.csv_path)):
+        print(f"Columns not found in CSV: {cols_not_in}")
+
+    ticks, tick_times, max_depth = load_ticks(args.csv_path, args.max_columns)
     if not ticks:
         print("No rows found in CSV.")
         return
 
     idx = 0
     state = state_at(ticks, idx, max_depth)
-    runner_matched = runner_matched_at(ticks, idx, has_runner_matched)
+    runner_matched = runner_matched_at(ticks, idx)
     state_cache: list[dict | None] = [None] * len(ticks)
     runner_matched_cache: list[dict | None] = [None] * len(ticks)
     state_cache[idx] = dict(state)
     runner_matched_cache[idx] = dict(runner_matched)
-    render(ticks, tick_times, idx, state, max_depth, show_runner_matched_warning=not has_runner_matched)
+    render(ticks, tick_times, idx, state, max_depth)
 
     while True:
         key = read_key()
@@ -324,7 +390,7 @@ def main() -> None:
             break
 
         if key == "right" and idx + 1 < len(ticks):
-            trades = trades_since(ticks, idx, idx + 1, state, runner_matched, has_runner_matched)
+            trades = trades_since(ticks, idx, idx + 1, state, runner_matched)
             idx += 1
             apply_tick(state, ticks[idx], max_depth)
             apply_runner_matched_tick(runner_matched, ticks[idx])
@@ -339,19 +405,19 @@ def main() -> None:
                 runner_matched = dict(runner_matched_cache[idx])
             else:
                 state = state_at(ticks, idx, max_depth)
-                runner_matched = runner_matched_at(ticks, idx, has_runner_matched)
+                runner_matched = runner_matched_at(ticks, idx)
                 state_cache[idx] = dict(state)
                 runner_matched_cache[idx] = dict(runner_matched)
             render(ticks, tick_times, idx, state, max_depth)
 
         elif key == "seek":
-            print(f"{GRAY}Seek to (tick # or HH:MM:SS[.mmm]): {RESET}", end="", flush=True)
+            print(f"{GRAY}Seek to (tick # or [YYYY/MM/DD] HH:MM:SS[.mmm]): {RESET}", end="", flush=True)
             query = input()
             new_idx = seek_index(tick_times, query)
             if new_idx is None or new_idx == idx:
                 render(ticks, tick_times, idx, state, max_depth)
             elif new_idx > idx:
-                trades = trades_since(ticks, idx, new_idx, state, runner_matched, has_runner_matched)
+                trades = trades_since(ticks, idx, new_idx, state, runner_matched)
                 for i in range(idx + 1, new_idx + 1):
                     apply_tick(state, ticks[i], max_depth)
                     apply_runner_matched_tick(runner_matched, ticks[i])
@@ -366,7 +432,7 @@ def main() -> None:
                     runner_matched = dict(runner_matched_cache[idx])
                 else:
                     state = state_at(ticks, idx, max_depth)
-                    runner_matched = runner_matched_at(ticks, idx, has_runner_matched)
+                    runner_matched = runner_matched_at(ticks, idx)
                     state_cache[idx] = dict(state)
                     runner_matched_cache[idx] = dict(runner_matched)
                 render(ticks, tick_times, idx, state, max_depth)
