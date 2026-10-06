@@ -1,4 +1,5 @@
 /data/raw/market_stream/*
 /data/raw/temp/*
+.env
 local
 .vscode
