@@ -1,3 +1,5 @@
+This is an old repository that I'm no longer using that I'm making public.
+
 ## Market Stream Data
 
 I didn't include market stream data since the files were too large.
